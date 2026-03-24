@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sustainable Approaches to Supply Chain Design — Game Guide</title>
+  <style>
+    :root {
+      --orange: #f3a002;
+      --outline-color: #333333;
+      --footer-bg: #e6e6fa;
+      --card-bg: #ECE8EB;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Raleway", sans-serif;
+      background: black;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Outer card shell ───────────────────────── */
+    .main-card {
+      background: white;
+      width: 110vw;
+      height: 110vh;
+      border-top-left-radius: 120px;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      border-left: 1px solid #ccc;
+      border-top: 1px solid #ccc;
+      z-index: 1;
+    }
+
+    .main-card-inside {
+      background: var(--card-bg);
+      width: calc(100vw - 62px);
+      height: calc(100vh - 50px);
+      border-top-left-radius: 92px;
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      border-left: 1px solid var(--outline-color);
+      border-top: 1px solid var(--outline-color);
+      overflow: hidden;
+      box-shadow: -10px -10px 30px rgba(0,0,0,0.1);
+      z-index: 5;
+      display: flex;
+    }
+
+    /* ── Corner labels ─────────────────────────── */
+    .step-header-wrapper {
+      position: absolute;
+      top: 0; right: 10vw;
+      z-index: 20;
+      filter: drop-shadow(-0.5px 0px 0px rgba(0,0,0,1));
+    }
+    .step-header {
+      background: white;
+      height: 50px;
+      width: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 10% 100%, 0% 50%);
+    }
+    .header-left-wrapper {
+      position: absolute;
+      top: 0; left: 120px;
+      z-index: 0;
+      height: 50px;
+      display: flex;
+      align-items: center;
+    }
+    .header-down-wrapper {
+      position: absolute;
+      left: 0; bottom: 15vh;
+      z-index: 2;
+      height: fit-content;
+      width: 50px;
+    }
+    .header-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      height: 100%;
+    }
+
+    /* ── Language nav sidebar ──────────────────── */
+    .lang-nav {
+      width: 56px;
+      flex-shrink: 0;
+      background: white;
+      border-right: 1px solid var(--outline-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      gap: 8px;
+      z-index: 10;
+      border-top-left-radius: 92px;
+    }
+    .lang-btn {
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: "Raleway", sans-serif;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      padding: 14px 6px;
+      border-radius: 8px;
+      color: #888;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--orange);
+      color: white;
+    }
+    .lang-btn:hover:not(.active) {
+      background: var(--footer-bg);
+      color: var(--outline-color);
+    }
+
+    /* ── Scrollable content area ───────────────── */
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--orange) transparent;
+      padding: 0;
+    }
+    .content-scroll::-webkit-scrollbar { width: 12px; }
+    .content-scroll::-webkit-scrollbar-track { background: transparent; }
+    .content-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--orange);
+      border-radius: 12px;
+      min-height: 60px;
+    }
+
+    /* ── Language sections ─────────────────────── */
+    .lang-section { display: none; padding: 40px 48px 48px 40px; }
+    .lang-section.visible { display: block; }
+
+    /* ── Typography ────────────────────────────── */
+    .guide-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--outline-color);
+      border-bottom: 3px solid var(--orange);
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+    }
+    .guide-subtitle {
+      font-size: 0.78rem;
+      color: #888;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: white;
+      background: var(--outline-color);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 4px;
+      margin: 28px 0 14px;
+      clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
+      padding-right: 28px;
+    }
+    .subsection-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--outline-color);
+      margin: 20px 0 8px;
+      border-left: 4px solid var(--orange);
+      padding-left: 10px;
+      letter-spacing: 0.5px;
+    }
+    p { font-size: 0.92rem; color: #444; line-height: 1.7; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    ul li { font-size: 0.9rem; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    strong { color: var(--outline-color); }
+
+    /* ── Tables ────────────────────────────────── */
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.85rem; }
+    th {
+      background: var(--outline-color);
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    td { padding: 8px 14px; border: 1px solid #ccc; color: #444; }
+    tr:nth-child(even) td { background: var(--footer-bg); }
+
+    /* ── Badge ─────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      background: var(--footer-bg);
+      color: var(--outline-color);
+      border: 1px solid var(--outline-color);
+      border-radius: 4px;
+      padding: 1px 8px;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    /* ── Step arrows ───────────────────────────── */
+    .steps-row {
+      display: flex;
+      margin: 20px 0;
+      filter: drop-shadow(1px 0px 0px rgba(0,0,0,0.6));
+    }
+    .step-item {
+      flex: 1;
+      background: var(--footer-bg);
+      border: 1px solid var(--outline-color);
+      padding: 16px 20px 16px 70px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      align-content: center;
+      min-height: 80px;
+      clip-path: polygon(0% 0%, 80% 0%, 100% 50%, 80% 100%, 0% 100%, 20% 50%);
+      margin-right: -6.5%;
+    }
+    .step-item:first-child {
+      clip-path: polygon(0% 0%, 80% 0%, 100% 50%, 80% 100%, 0% 100%);
+      padding-left: 20px;
+    }
+    .step-item:last-child {
+      clip-path: polygon(0% 0%, 80% 0%, 100% 50%, 80% 100%, 0% 100%, 22% 50%);
+      padding-left: 50px;
+    }
+    .step-num {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    /* ── Visual steps ──────────────────────────── */
+    .visual-steps { display: flex; flex-direction: column; gap: 28px; margin: 16px 0 24px; }
+    .vstep {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px;
+      background: white; border-radius: 10px;
+      border: 1px solid #d1d5db; overflow: hidden;
+    }
+    .vstep--reverse { grid-template-columns: 1.6fr 1fr; }
+    .vstep--reverse .vstep__img { order: -1; }
+    .vstep__img {
+      background: var(--footer-bg);
+      min-height: 180px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .vstep__img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .vstep__body { padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .vstep__num {
+      font-size: 2rem; font-weight: 800; color: var(--orange);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .vstep__title { font-size: 0.95rem; font-weight: 800; color: var(--outline-color); margin-bottom: 6px; }
+    .vstep__desc { font-size: 0.82rem; color: #555; line-height: 1.65; }
+    .vstep__desc li { margin-bottom: 3px; }
+    @media (max-width: 640px) {
+      .vstep, .vstep--reverse { grid-template-columns: 1fr; }
+      .vstep--reverse .vstep__img { order: 0; }
+    }
+
+    /* ── Tip / Warning boxes ───────────────────── */
+    .tip {
+      background: white;
+      border-left: 5px solid var(--orange);
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.87rem;
+      color: #444;
+      border-top: 1px solid #ddd;
+      border-right: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+    }
+    .warn {
+      background: white;
+      border-left: 5px solid #E30713;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.87rem;
+      color: #444;
+      border-top: 1px solid #ddd;
+      border-right: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-card">
+  <div class="header-down-wrapper">
+    <div class="header-text">
+      <p style="writing-mode: sideways-lr;">SUSTAINABLE APPROACHES TO SUPPLY CHAIN DESIGN</p>
+    </div>
+  </div>
+  <div class="step-header-wrapper">
+    <div class="step-header">GAME GUIDE</div>
+  </div>
+  <div class="header-left-wrapper">
+    <div class="header-text">SUSTAINABLE APPROACHES TO SUPPLY CHAIN DESIGN</div>
+  </div>
+
+  <div class="main-card-inside">
+
+    <!-- ── Language nav ── -->
+    <nav class="lang-nav">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </nav>
+
+    <!-- ── Scrollable content ── -->
+    <div class="content-scroll">
+
+      <!-- ════════ ESPAÑOL ════════ -->
+      <div class="lang-section visible" id="section-es">
+
+        <h1 class="guide-title">Guía del Juego</h1>
+        <p class="guide-subtitle">Leeds Supply Chain · Simulación Sostenible</p>
+
+        <div class="section-title">¿De qué trata?</div>
+        <p>Simulación por rondas donde tu equipo gestiona una empresa fabricante de auriculares. El objetivo es tomar decisiones estratégicas que mejoren el rendimiento <strong>económico</strong>, <strong>social</strong> y <strong>ambiental</strong> de tu cadena de suministro a lo largo de varios años.</p>
+
+        <div class="section-title">Roles del equipo</div>
+        <table>
+          <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">CEO</span></td><td>Visión global. Puede ver y <strong>confirmar</strong> todas las cartas.</td></tr>
+            <tr><td><span class="badge">Design &amp; Dev</span></td><td>Decisiones de diseño de producto y empaque.</td></tr>
+            <tr><td><span class="badge">HR &amp; Policy</span></td><td>Gestión de personas, auditorías y certificaciones.</td></tr>
+            <tr><td><span class="badge">Sales &amp; Marketing</span></td><td>Estrategias de mercado y logística inversa.</td></tr>
+            <tr><td><span class="badge">Production</span></td><td>Automatización, turnos y control de calidad.</td></tr>
+            <tr><td><span class="badge">Supply &amp; Purchasing</span></td><td>Selección de materiales, proveedores y rutas.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-title">Fases SMDR</div>
+        <div class="steps-row">
+          <div class="step-item"><span class="step-num">S</span>Source<br><small>Aprovisionamiento</small></div>
+          <div class="step-item"><span class="step-num">M</span>Make<br><small>Fabricación</small></div>
+          <div class="step-item"><span class="step-num">D</span>Deliver<br><small>Distribución</small></div>
+          <div class="step-item"><span class="step-num">R</span>Recover<br><small>Recuperación</small></div>
+        </div>
+
+        <div class="section-title">Indicadores</div>
+        <table>
+          <thead><tr><th>Indicador</th><th>¿Qué mide?</th><th>Meta</th></tr></thead>
+          <tbody>
+            <tr><td>💰 Económico</td><td>Balance financiero y costos de operación.</td><td>Balance positivo y creciente.</td></tr>
+            <tr><td>👥 Social</td><td>Condiciones laborales e impacto comunitario.</td><td>Mejorar cada ronda.</td></tr>
+            <tr><td>🌱 Ambiental</td><td>Huella de carbono LCA, emisiones CO₂.</td><td>Reducir el score LCA.</td></tr>
+            <tr><td>🏅 Total</td><td>Puntuación combinada normalizada (0–100).</td><td>Maximizar el score global.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-title">Cómo jugar</div>
+
+        <div class="visual-steps">
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-01.jpeg" alt="Pantalla de inicio"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">01</div>
+              <div class="vstep__title">Abrir la aplicación</div>
+              <div class="vstep__desc">Al abrir Leeds Game verás dos opciones: <strong>Host Game</strong> (para el profesor) y <strong>Join Game</strong> (para el alumno). Elige según tu rol.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">02</div>
+              <div class="vstep__title">Profesor: Crear el juego y los equipos</div>
+              <div class="vstep__desc">El profesor escribe el nombre del juego, hace clic en <strong>Create</strong> y luego añade equipos con su nombre y número de miembros. Cada equipo aparece en la lista de la derecha.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-02.jpeg" alt="Crear juego y equipos"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-04.jpeg" alt="Panel del profesor"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">03</div>
+              <div class="vstep__title">Profesor: Panel de control</div>
+              <div class="vstep__desc">El profesor ve el <em>Join Code</em> de la sesión y la lista de jugadores conectados. Cuando todos estén listos, pulsa <strong>Start Game</strong>. También dispone de <strong>Force Finish Round</strong> y <strong>End Game</strong>.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">04</div>
+              <div class="vstep__title">Alumno: Encontrar la partida</div>
+              <div class="vstep__desc">El alumno hace clic en <strong>Join Game</strong>, ve los lobbies disponibles en la red local y pulsa <strong>Join</strong>. También puede introducir el código directamente.</div>
+              <p style="color: red;">Si no aparece aqui la opcion de My Game lo más probable es que sea por estar conectado a una red institucional.</p>
+            </div>
+            <div class="vstep__img"><img src="steps/step-05.jpeg" alt="Lobbies disponibles"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-06.jpeg" alt="Unirse al equipo"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">05</div>
+              <div class="vstep__title">Alumno: Elegir equipo y rol</div>
+              <div class="vstep__desc">El alumno selecciona su <strong>equipo</strong> y <strong>rol</strong> (CEO, Design, HR, Sales, Production, Supply) y pulsa <strong>Join Team</strong>.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">06</div>
+              <div class="vstep__title">Alumno: Sala de espera</div>
+              <div class="vstep__desc">Una vez unido, el alumno ve la pantalla de espera con todos los jugadores conectados. El juego arranca cuando el profesor pulsa <strong>Start Game</strong>.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-07.jpeg" alt="Sala de espera"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-10.jpeg" alt="Selección de proveedores"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">07</div>
+              <div class="vstep__title">Seleccionar proveedores</div>
+              <div class="vstep__desc">Haz clic en <strong>Change Manufacturers and Suppliers</strong>. Elige el fabricante principal y los proveedores de <em>ABS, cobre y espuma</em>. Cada elección afecta costos, emisiones e impacto social.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">08</div>
+              <div class="vstep__title">Comprar cartas de decisión</div>
+              <div class="vstep__desc">Abre el panel de cartas con <strong>Open Decision Cards</strong>. Navega entre roles con las pestañas, selecciona hasta <strong>3 cartas</strong> por ronda y pulsa <strong>Confirm Selection</strong> (solo el CEO). Las cartas grises ya fueron compradas; las rojas requieren prerequisito.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-11.jpeg" alt="Cartas de decisión"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-14.jpeg" alt="Resultados de ronda"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">09</div>
+              <div class="vstep__title">Ver resultados tras la ronda</div>
+              <div class="vstep__desc">Al finalizar cada ronda los indicadores se actualizan en las gráficas <em>SMDR Chain Progress</em> y <em>BE-ES Progress</em>. El score del equipo en el encabezado refleja el progreso acumulado.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">10</div>
+              <div class="vstep__title">Fin del juego y leaderboard</div>
+              <div class="vstep__desc">El profesor termina con <strong>End Game</strong>. Se genera un <strong>PDF</strong> automáticamente con el desempeño del equipo. Luego aparece el <strong>leaderboard final</strong> con el podio de todos los equipos.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-20.jpeg" alt="Leaderboard final"></div>
+          </div>
+
+        </div>
+
+        <table>
+          <thead><tr><th>Estado de carta</th><th>Ícono</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td>Disponible</td><td>—</td><td>Puedes seleccionarla.</td></tr>
+            <tr><td>Seleccionada</td><td>✔</td><td>En tu selección actual.</td></tr>
+            <tr><td>Comprada</td><td>✓ gris</td><td>Ya adquirida. No se puede volver a comprar.</td></tr>
+            <tr><td>Bloqueada</td><td>🔒 rojo</td><td>Requiere una carta prerequisito.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">💡 <strong>Tip:</strong> Algunas cartas desbloquean otras. Comprar <em>CEO-5</em> desbloquea cartas de diseño y suministro. Las cartas tienen efectos acumulativos en rondas futuras.</div>
+        <div class="warn">⚠️ Recortar presupuesto en recuperación (CEO-8) baja costos a corto plazo pero eleva el impacto ambiental en <em>Recover</em>. Piensa a largo plazo.</div>
+
+        <div class="section-title">LCA — ReCiPe 2016</div>
+        <table>
+          <thead><tr><th>Código</th><th>Dimensión</th><th>Unidad</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">HH</span></td><td>Salud Humana</td><td>DALY</td></tr>
+            <tr><td><span class="badge">EQ</span></td><td>Calidad del Ecosistema</td><td>species·yr</td></tr>
+            <tr><td><span class="badge">RS</span></td><td>Escasez de Recursos</td><td>USD 2013</td></tr>
+            <tr><td><span class="badge">Pt</span></td><td>Single Score (agregado)</td><td>Pt</td></tr>
+          </tbody>
+        </table>
+        <p>Cuanto <strong>menor</strong> sea el Single Score, mejor es tu desempeño ambiental.</p>
+
+      </div><!-- /section-es -->
+
+      <!-- ════════ ENGLISH ════════ -->
+      <div class="lang-section" id="section-en">
+
+        <h1 class="guide-title">Game Guide</h1>
+        <p class="guide-subtitle">Leeds Supply Chain · Sustainability Simulation</p>
+
+        <div class="section-title">What is it about?</div>
+        <p>A round-based simulation where your team manages a headphone manufacturing company. The goal is to make strategic decisions that simultaneously improve the <strong>economic</strong>, <strong>social</strong>, and <strong>environmental</strong> performance of your supply chain over multiple years.</p>
+
+        <div class="section-title">Team Roles</div>
+        <table>
+          <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">CEO</span></td><td>Global vision. Can view and <strong>confirm</strong> all cards.</td></tr>
+            <tr><td><span class="badge">Design &amp; Dev</span></td><td>Product and packaging design decisions.</td></tr>
+            <tr><td><span class="badge">HR &amp; Policy</span></td><td>People management, supplier audits and certifications.</td></tr>
+            <tr><td><span class="badge">Sales &amp; Marketing</span></td><td>Market strategies and reverse logistics.</td></tr>
+            <tr><td><span class="badge">Production</span></td><td>Automation, shifts and quality control.</td></tr>
+            <tr><td><span class="badge">Supply &amp; Purchasing</span></td><td>Materials, supplier and delivery route selection.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-title">SMDR Phases</div>
+        <div class="steps-row">
+          <div class="step-item"><span class="step-num">S</span>Source<br><small>Procurement</small></div>
+          <div class="step-item"><span class="step-num">M</span>Make<br><small>Manufacturing</small></div>
+          <div class="step-item"><span class="step-num">D</span>Deliver<br><small>Distribution</small></div>
+          <div class="step-item"><span class="step-num">R</span>Recover<br><small>End-of-life</small></div>
+        </div>
+
+        <div class="section-title">Performance Indicators</div>
+        <table>
+          <thead><tr><th>Indicator</th><th>What it measures</th><th>Goal</th></tr></thead>
+          <tbody>
+            <tr><td>💰 Economic</td><td>Financial balance and operating costs.</td><td>Positive and growing balance.</td></tr>
+            <tr><td>👥 Social</td><td>Labour conditions and community impact.</td><td>Improve each round.</td></tr>
+            <tr><td>🌱 Environmental</td><td>Carbon footprint LCA, CO₂ emissions.</td><td>Reduce the LCA score.</td></tr>
+            <tr><td>🏅 Total</td><td>Combined normalised score (0–100).</td><td>Maximise the global score.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-title">How to Play</div>
+
+        <div class="visual-steps">
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-01.jpeg" alt="Home screen"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">01</div>
+              <div class="vstep__title">Open the application</div>
+              <div class="vstep__desc">When you open Leeds Game you will see two options: <strong>Host Game</strong> (for the professor) and <strong>Join Game</strong> (for students). Choose according to your role.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">02</div>
+              <div class="vstep__title">Professor: Create the game and teams</div>
+              <div class="vstep__desc">The professor types the game name, clicks <strong>Create</strong>, then adds teams with a name and number of members. Each team appears in the list on the right.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-02.jpeg" alt="Create game and teams"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-04.jpeg" alt="Professor control panel"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">03</div>
+              <div class="vstep__title">Professor: Control panel</div>
+              <div class="vstep__desc">The professor sees the session <em>Join Code</em> and the list of connected players. When everyone is ready, press <strong>Start Game</strong>. Also available: <strong>Force Finish Round</strong> and <strong>End Game</strong>.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">04</div>
+              <div class="vstep__title">Student: Find the game</div>
+              <div class="vstep__desc">The student clicks <strong>Join Game</strong>, sees available lobbies on the local network and clicks <strong>Join</strong>. They can also enter the code directly.</div>
+              <p style="color: red;">If the option for My Game does not appear here, it is most likely because you are connected to an institutional network.</p>
+            </div>
+            <div class="vstep__img"><img src="steps/step-05.jpeg" alt="Available lobbies"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-06.jpeg" alt="Join team"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">05</div>
+              <div class="vstep__title">Student: Choose team and role</div>
+              <div class="vstep__desc">The student selects their <strong>team</strong> and <strong>role</strong> (CEO, Design, HR, Sales, Production, Supply) and clicks <strong>Join Team</strong>.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">06</div>
+              <div class="vstep__title">Student: Waiting room</div>
+              <div class="vstep__desc">After joining, the student sees the waiting screen with all connected players. The game starts when the professor presses <strong>Start Game</strong>.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-07.jpeg" alt="Waiting room"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-10.jpeg" alt="Select suppliers"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">07</div>
+              <div class="vstep__title">Select suppliers</div>
+              <div class="vstep__desc">Click <strong>Change Manufacturers and Suppliers</strong>. Choose the main manufacturer and suppliers for <em>ABS plastic, copper and foam</em>. Each choice affects costs, emissions and social impact.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">08</div>
+              <div class="vstep__title">Buy decision cards</div>
+              <div class="vstep__desc">Open the card panel with <strong>Open Decision Cards</strong>. Browse roles using the tabs, select up to <strong>3 cards</strong> per round and click <strong>Confirm Selection</strong> (CEO only). Grey cards are already purchased; red cards require a prerequisite.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step-11.jpeg" alt="Decision cards"></div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__img"><img src="steps/step-14.jpeg" alt="Round results"></div>
+            <div class="vstep__body">
+              <div class="vstep__num">09</div>
+              <div class="vstep__title">View round results</div>
+              <div class="vstep__desc">After each round the indicators update in the <em>SMDR Chain Progress</em> and <em>BE-ES Progress</em> charts. The team score in the header reflects the cumulative progress.</div>
+            </div>
+          </div>
+
+          <div class="vstep">
+            <div class="vstep__body">
+              <div class="vstep__num">10</div>
+              <div class="vstep__title">End of game and leaderboard</div>
+              <div class="vstep__desc">The professor ends with <strong>End Game</strong>. A <strong>PDF</strong> is automatically generated with the team's performance. The <strong>final leaderboard</strong> then shows the podium for all teams.</div>
+            </div>
+            <div class="vstep__img"><img src="steps/step20.jpeg" alt="Final leaderboard"></div>
+          </div>
+
+        </div>
+
+        <table>
+          <thead><tr><th>Card state</th><th>Icon</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Available</td><td>—</td><td>You can select it.</td></tr>
+            <tr><td>Selected</td><td>✔</td><td>In your current selection.</td></tr>
+            <tr><td>Purchased</td><td>✓ grey</td><td>Already bought. Cannot be purchased again.</td></tr>
+            <tr><td>Locked</td><td>🔒 red</td><td>Requires a prerequisite card first.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">💡 <strong>Tip:</strong> Some cards unlock others. Buying <em>CEO-5</em> unlocks related design and supply cards. Cards have cumulative effects in future rounds.</div>
+        <div class="warn">⚠️ Cutting the recovery logistics budget (CEO-8) lowers short-term costs but may raise environmental impact in <em>Recover</em>. Think long-term.</div>
+
+        <div class="section-title">LCA — ReCiPe 2016</div>
+        <table>
+          <thead><tr><th>Code</th><th>Dimension</th><th>Unit</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">HH</span></td><td>Human Health</td><td>DALY</td></tr>
+            <tr><td><span class="badge">EQ</span></td><td>Ecosystem Quality</td><td>species·yr</td></tr>
+            <tr><td><span class="badge">RS</span></td><td>Resource Scarcity</td><td>USD 2013</td></tr>
+            <tr><td><span class="badge">Pt</span></td><td>Single Score (aggregate)</td><td>Pt</td></tr>
+          </tbody>
+        </table>
+        <p>The <strong>lower</strong> the Single Score, the better your environmental performance.</p>
+
+      </div><!-- /section-en -->
+
+    </div><!-- /content-scroll -->
+  </div><!-- /main-card-inside -->
+</div><!-- /main-card -->
+
+<script>
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var lang = btn.dataset.lang;
+      document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.lang-section').forEach(function(s) { s.classList.remove('visible'); });
+      document.getElementById('section-' + lang).classList.add('visible');
+      // Reset scroll to top when switching language
+      document.querySelector('.content-scroll').scrollTop = 0;
+    });
+  });
+</script>
+</body>
+</html>
